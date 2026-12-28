@@ -1,0 +1,24 @@
+post-dir: Blog / 2026
+post-file: July14th-HonkShoe.md
+post-date: July 14th, 2026
+post-edit: September 18th, 2026
+post-title: Honk Shoe
+blog-category: 0
+
+> HONK SHOE HONK SHOE HONK SHOE
+
+> I USED TO SCREAM THAT AS A KID
+
+> HONK SHOE HONK SHOE HONK SHOE
+
+> I ACTUALLY SAID THAT
+
+> WHEN I WAS A KID, I THOGUHTS THATS WHAT PEOPLE SAID
+
+> HONK SHOE HONK SHOE
+
+> THATS WHAT I SAID OVER AND OVER AS A KID
+
+> I REALLY DID THAT
+
+> HONK SHOE

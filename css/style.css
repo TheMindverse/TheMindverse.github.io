@@ -1,0 +1,335 @@
+/* Theme variables */
+:root {
+    --page-bg: #1C1C1C;
+    --text: #e6e6e6;
+    --post-bg: #242424;
+    --post-border: #444444;
+    --muted: #aaaaaa;
+    --decoration: #949494;
+    --accent: #FF5BAD;
+    --accent-hover: #ff87c7;
+    --code-bg: #181818;
+    --quote-bg: rgba(255, 91, 173, 0.05);
+    --selection-text: #000000;
+
+    color-scheme: dark;
+}
+
+body.light {
+    --page-bg: #f5f5f5;
+    --text: #111111;
+    --post-bg: #ededed;
+    --post-border: #aaaaaa;
+    --muted: #555555;
+    --decoration: #636363;
+    --accent: #C21870;
+    --accent-hover: #A3115B;
+    --code-bg: #dddddd;
+    --quote-bg: rgba(194, 24, 112, 0.05);
+    --selection-text: #ffffff;
+
+    color-scheme: light;
+}
+
+/* Global */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    font-family: "JetBrains Mono", monospace;
+    background-color: var(--page-bg);
+    color: var(--text);
+    margin: 0;
+    padding: 10px;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+}
+
+/* Layout */
+.container {
+    max-width: 825px;
+    margin: auto;
+}
+
+header {
+    margin-bottom: 0;
+}
+
+.title {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.title::before {
+    content: ">";
+    margin-right: 15px;
+}
+
+/* Navigation */
+.nav a {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.nav a:hover {
+    color: var(--accent-hover);
+}
+
+/* ASCII Buttons */
+.ascii-btn {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    outline: none;
+    background: none;
+    border: none;
+    padding: 0;
+    display: inline-block;
+}
+
+.ascii-btn.active {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.ascii-btn:hover {
+    color: var(--accent-hover);
+}
+
+.ascii-btn.active:hover {
+    color: var(--accent);
+}
+
+#theme-btn {
+    display: inline-block;
+    text-align: center;
+    width: 1.5em;
+}
+
+/* Visible keyboard focus */
+.ascii-btn:focus-visible,
+.nav a:focus-visible,
+.md a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Posts */
+.post {
+    background: var(--post-bg);
+    border: 1px solid var(--post-border);
+    border-radius: 8px;
+    opacity: 0;
+    transform: translateY(5px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    padding: 25px;
+    margin-top: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.post.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.post-dir {
+    color: var(--muted);
+    font-size: 15px;
+    position: absolute;
+    left: 25px;
+    top: 20px;
+    max-width: calc(50% - 30px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.post-date {
+    color: var(--muted);
+    font-size: 15px;
+    position: absolute;
+    right: 25px;
+    top: 20px;
+    max-width: calc(50% - 30px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.post-tip {
+    cursor: help;
+    color: var(--accent);
+}
+
+.post-title {
+    font-size: 25px;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+.post-title::before {
+    content: "#";
+    color: var(--decoration);
+    margin-right: 10px;
+}
+
+.post-title::after {
+    content: attr(data-after);
+    color: var(--decoration);
+    margin-left: 15px;
+}
+
+/* Footer */
+.footer {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+/* Text Selection */
+::selection {
+    background: var(--accent);
+    color: var(--selection-text);
+}
+
+/* Markdown */
+.md {
+    line-height: 1.5;
+}
+
+.md .line-break {
+    display: block;
+    margin: 0.55em 0;
+}
+
+.md .line-break-list {
+    display: block;
+    margin: 0.25em 0;
+}
+
+.md h1 {
+    font-size: 22px;
+}
+
+.md h2 {
+    font-size: 18px;
+}
+
+.md h3 {
+    font-size: 16px;
+}
+
+.md h4 {
+    font-size: 14px;
+}
+
+.md ul {
+    padding-left: 20px;
+}
+
+.md li {
+    margin-bottom: 4px;
+}
+
+.md li::marker {
+    color: var(--decoration);
+}
+
+.md img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 10px 0;
+}
+
+.md code {
+    background: var(--code-bg);
+    padding: 2px;
+    border-radius: 3px;
+}
+
+.md pre {
+    background: var(--code-bg);
+    border-radius: 6px;
+    padding: 10px;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: pre;
+    word-wrap: normal;
+    margin: 0;
+    letter-spacing: normal;
+}
+
+.md pre code {
+    background: none;
+    padding: 0;
+    border-radius: 0;
+    letter-spacing: normal;
+}
+
+.md blockquote {
+    background-color: var(--quote-bg);
+    border-left: 3px solid var(--accent);
+    border-radius: 3px;
+    padding: 15px 20px;
+    margin: 15px 0;
+}
+
+.md a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.md a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    body {
+        padding: 5px;
+    }
+
+    .post-dir {
+        top: 15px;
+        left: 25px;
+        right: 25px;
+        max-width: none;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .post-date {
+        top: 40px;
+        left: 25px;
+        right: 25px;
+        max-width: none;
+        text-align: right;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .post-title {
+        margin-top: 40px;
+    }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .post {
+        transition: none;
+        transform: none;
+    }
+}
